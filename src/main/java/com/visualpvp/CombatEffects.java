@@ -106,11 +106,11 @@ public final class CombatEffects {
         double y = e.getBodyY(0.6);
         double z = e.getZ();
         for (int i = 0; i < 10; i++) {
-            world.addParticle(ParticleTypes.CRIT, x, y, z,
+            world.addParticleClient(ParticleTypes.CRIT, x, y, z,
                     (RNG.nextDouble() - 0.5) * 0.6, RNG.nextDouble() * 0.4, (RNG.nextDouble() - 0.5) * 0.6);
         }
         for (int i = 0; i < 4; i++) {
-            world.addParticle(ParticleTypes.ENCHANTED_HIT, x, y, z,
+            world.addParticleClient(ParticleTypes.ENCHANTED_HIT, x, y, z,
                     (RNG.nextDouble() - 0.5) * 0.5, RNG.nextDouble() * 0.3, (RNG.nextDouble() - 0.5) * 0.5);
         }
     }
@@ -118,7 +118,7 @@ public final class CombatEffects {
     // ------------------------------------------------------------------ Todes-Animationen
 
     private static void sound(ClientWorld world, double x, double y, double z, SoundEvent ev, float vol, float pitch) {
-        world.playSound(x, y, z, ev, SoundCategory.PLAYERS, vol, pitch, false);
+        world.playSoundClient(x, y, z, ev, SoundCategory.PLAYERS, vol, pitch, false);
     }
 
     private static int duration(DeathStyle s) {
@@ -146,14 +146,14 @@ public final class CombatEffects {
             case ASCENSION, BEAM -> sound(world, x, y, z, SoundEvents.ENTITY_FIREWORK_ROCKET_TWINKLE, 0.9f, 0.9f);
             case GHOST -> sound(world, x, y, z, SoundEvents.ENTITY_FIREWORK_ROCKET_TWINKLE, 0.7f, 0.6f);
             case SHOCKWAVE -> {
-                world.addParticle(ParticleTypes.EXPLOSION, x, y + 0.8, z, 0, 0, 0);
+                world.addParticleClient(ParticleTypes.EXPLOSION, x, y + 0.8, z, 0, 0, 0);
                 sound(world, x, y, z, SoundEvents.ENTITY_WARDEN_SONIC_BOOM, 0.6f, 1.4f);
             }
             case LIGHTNING -> sound(world, x, y, z, SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, 0.8f, 1.2f);
             case SOUL_RISE -> { }
             case IMPLODE -> sound(world, x, y, z, SoundEvents.ENTITY_WARDEN_SONIC_BOOM, 0.4f, 0.6f);
             case SUPERNOVA -> {
-                world.addParticle(ParticleTypes.EXPLOSION, x, y + 1.0, z, 0, 0, 0);
+                world.addParticleClient(ParticleTypes.EXPLOSION, x, y + 1.0, z, 0, 0, 0);
                 sound(world, x, y, z, SoundEvents.ENTITY_FIREWORK_ROCKET_LARGE_BLAST, 0.8f, 1.0f);
             }
         }
@@ -200,27 +200,27 @@ public final class CombatEffects {
         if (w.t < 28) {
             for (int i = 0; i < 50; i++) {
                 double yy = w.y + RNG.nextDouble() * 36.0;
-                world.addParticle(ParticleTypes.END_ROD, w.x + jitter(0.12), yy, w.z + jitter(0.12), 0, 0.25, 0);
+                world.addParticleClient(ParticleTypes.END_ROD, w.x + jitter(0.12), yy, w.z + jitter(0.12), 0, 0.25, 0);
             }
             for (int i = 0; i < 10; i++) {
                 double yy = w.y + RNG.nextDouble() * 20.0;
-                world.addParticle(ParticleTypes.ELECTRIC_SPARK, w.x + jitter(0.3), yy, w.z + jitter(0.3),
+                world.addParticleClient(ParticleTypes.ELECTRIC_SPARK, w.x + jitter(0.3), yy, w.z + jitter(0.3),
                         jitter(0.05), 0.1, jitter(0.05));
             }
             if (w.t < 4) {
                 for (int k = 0; k < 16; k++) {
                     double a = 2 * Math.PI * k / 16;
-                    world.addParticle(ParticleTypes.END_ROD, w.x + Math.cos(a) * 0.6, w.y + 0.1, w.z + Math.sin(a) * 0.6,
+                    world.addParticleClient(ParticleTypes.END_ROD, w.x + Math.cos(a) * 0.6, w.y + 0.1, w.z + Math.sin(a) * 0.6,
                             Math.cos(a) * 0.08, 0.02, Math.sin(a) * 0.08);
                 }
             }
         } else if (w.t < 48) {
             double cy = w.y + 4.0 + (w.t - 28) * 0.1;
             for (int i = 0; i < 6; i++) {
-                world.addParticle(ParticleTypes.END_ROD, w.x + jitter(1.0), cy + jitter(1.2), w.z + jitter(1.0),
+                world.addParticleClient(ParticleTypes.END_ROD, w.x + jitter(1.0), cy + jitter(1.2), w.z + jitter(1.0),
                         jitter(0.02), jitter(0.02), jitter(0.02));
             }
-            world.addParticle(ParticleTypes.ELECTRIC_SPARK, w.x + jitter(1.0), cy + jitter(1.2), w.z + jitter(1.0),
+            world.addParticleClient(ParticleTypes.ELECTRIC_SPARK, w.x + jitter(1.0), cy + jitter(1.2), w.z + jitter(1.0),
                     jitter(0.05), jitter(0.05), jitter(0.05));
         }
     }
@@ -278,9 +278,9 @@ public final class CombatEffects {
 
             boolean blue = w.t >= 35 || (w.t >= 15 && RNG.nextBoolean());
             if (blue) {
-                world.addParticle(ParticleTypes.SOUL_FIRE_FLAME, wx, wy, wz, 0, 0.004, 0);
+                world.addParticleClient(ParticleTypes.SOUL_FIRE_FLAME, wx, wy, wz, 0, 0.004, 0);
             } else {
-                world.addParticle(ParticleTypes.END_ROD, wx, wy, wz, 0, 0.004, 0);
+                world.addParticleClient(ParticleTypes.END_ROD, wx, wy, wz, 0, 0.004, 0);
             }
         }
     }
@@ -295,12 +295,12 @@ public final class CombatEffects {
             double sin = Math.sin(angle);
             double px = w.x + cos * radius;
             double pz = w.z + sin * radius;
-            world.addParticle(ParticleTypes.END_ROD, px, w.y + 0.05, pz, cos * 0.03, 0.01, sin * 0.03);
+            world.addParticleClient(ParticleTypes.END_ROD, px, w.y + 0.05, pz, cos * 0.03, 0.01, sin * 0.03);
             if (k % 2 == 0) {
-                world.addParticle(ParticleTypes.WITCH, px, w.y + 0.1, pz, cos * 0.06, 0.03, sin * 0.06);
+                world.addParticleClient(ParticleTypes.WITCH, px, w.y + 0.1, pz, cos * 0.06, 0.03, sin * 0.06);
             }
             if (k % 3 == 0) {
-                world.addParticle(ParticleTypes.PORTAL, px, w.y + 0.3, pz, cos * 0.1, 0.1, sin * 0.1);
+                world.addParticleClient(ParticleTypes.PORTAL, px, w.y + 0.3, pz, cos * 0.1, 0.1, sin * 0.1);
             }
         }
     }
@@ -310,16 +310,16 @@ public final class CombatEffects {
         if (w.t < 5) {
             for (int i = 0; i < 9; i++) {
                 double yy = w.y + w.t * 2.5 + i * 0.3;
-                world.addParticle(ParticleTypes.ELECTRIC_SPARK,
+                world.addParticleClient(ParticleTypes.ELECTRIC_SPARK,
                         w.x + (RNG.nextDouble() - 0.5) * 0.4, yy, w.z + (RNG.nextDouble() - 0.5) * 0.4,
                         (RNG.nextDouble() - 0.5) * 0.3, (RNG.nextDouble() - 0.5) * 0.3, (RNG.nextDouble() - 0.5) * 0.3);
-                world.addParticle(ParticleTypes.END_ROD, w.x, yy, w.z, 0, -0.05, 0);
+                world.addParticleClient(ParticleTypes.END_ROD, w.x, yy, w.z, 0, -0.05, 0);
             }
         }
         if (w.t == 0) {
             for (int k = 0; k < 20; k++) {
                 double a = 2 * Math.PI * k / 20;
-                world.addParticle(ParticleTypes.CLOUD, w.x + Math.cos(a), w.y, w.z + Math.sin(a),
+                world.addParticleClient(ParticleTypes.CLOUD, w.x + Math.cos(a), w.y, w.z + Math.sin(a),
                         Math.cos(a) * 0.15, 0.02, Math.sin(a) * 0.15);
             }
         }
@@ -334,8 +334,8 @@ public final class CombatEffects {
             double a = base + s * 2 * Math.PI / 3;
             double px = w.x + Math.cos(a) * r;
             double pz = w.z + Math.sin(a) * r;
-            world.addParticle(ParticleTypes.SOUL, px, yy, pz, 0, 0.05, 0);
-            world.addParticle(ParticleTypes.SOUL_FIRE_FLAME, px, yy, pz, 0, 0.03, 0);
+            world.addParticleClient(ParticleTypes.SOUL, px, yy, pz, 0, 0.05, 0);
+            world.addParticleClient(ParticleTypes.SOUL_FIRE_FLAME, px, yy, pz, 0, 0.03, 0);
         }
     }
 
@@ -347,15 +347,15 @@ public final class CombatEffects {
                 double a = 2 * Math.PI * k / 20 + RNG.nextDouble() * 0.2;
                 double cos = Math.cos(a);
                 double sin = Math.sin(a);
-                world.addParticle(ParticleTypes.REVERSE_PORTAL,
+                world.addParticleClient(ParticleTypes.REVERSE_PORTAL,
                         w.x + cos * radius, w.y + 0.2 + RNG.nextDouble() * 1.8, w.z + sin * radius,
                         -cos * 0.2, 0, -sin * 0.2);
             }
         } else if (w.t == 10) {
-            world.addParticle(ParticleTypes.EXPLOSION, w.x, w.y + 0.9, w.z, 0, 0, 0);
+            world.addParticleClient(ParticleTypes.EXPLOSION, w.x, w.y + 0.9, w.z, 0, 0, 0);
             for (int i = 0; i < 40; i++) {
                 double[] d = randomDir();
-                world.addParticle(ParticleTypes.CRIT, w.x, w.y + 0.9, w.z, d[0] * 0.8, d[1] * 0.8, d[2] * 0.8);
+                world.addParticleClient(ParticleTypes.CRIT, w.x, w.y + 0.9, w.z, d[0] * 0.8, d[1] * 0.8, d[2] * 0.8);
             }
         }
     }
@@ -365,9 +365,9 @@ public final class CombatEffects {
         if (w.t < 3) {
             for (int i = 0; i < 40; i++) {
                 double[] d = randomDir();
-                world.addParticle(ParticleTypes.FIREWORK, w.x, w.y + 1.0, w.z, d[0] * 0.5, d[1] * 0.5, d[2] * 0.5);
+                world.addParticleClient(ParticleTypes.FIREWORK, w.x, w.y + 1.0, w.z, d[0] * 0.5, d[1] * 0.5, d[2] * 0.5);
                 if (i % 2 == 0) {
-                    world.addParticle(ParticleTypes.FLAME, w.x, w.y + 1.0, w.z, d[0] * 0.3, d[1] * 0.3, d[2] * 0.3);
+                    world.addParticleClient(ParticleTypes.FLAME, w.x, w.y + 1.0, w.z, d[0] * 0.3, d[1] * 0.3, d[2] * 0.3);
                 }
             }
         }
@@ -375,7 +375,7 @@ public final class CombatEffects {
         int points = 20 + w.t * 3;
         for (int k = 0; k < points; k++) {
             double a = 2 * Math.PI * k / points;
-            world.addParticle(ParticleTypes.END_ROD, w.x + Math.cos(a) * radius, w.y + 0.05, w.z + Math.sin(a) * radius,
+            world.addParticleClient(ParticleTypes.END_ROD, w.x + Math.cos(a) * radius, w.y + 0.05, w.z + Math.sin(a) * radius,
                     Math.cos(a) * 0.03, 0.01, Math.sin(a) * 0.03);
         }
     }
